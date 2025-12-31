@@ -1,0 +1,49 @@
+@model GiveAID.Models.Partner
+@{
+    ViewData["Title"] = "Add Partner";
+}
+
+<div class="container my-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form asp-action="CreatePartner" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter Partner Name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LogoUrl" class="form-label"></label>
+                            <input asp-for="LogoUrl" class="form-control" placeholder="https://logo.clearbit.com/example-brand.com" />
+                            <span asp-validation-for="LogoUrl" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="WebsiteUrl" class="form-label"></label>
+                            <input asp-for="WebsiteUrl" class="form-control" placeholder="https://example.com" />
+                            <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-save"></i> Save Partner
+                            </button>
+                            <a asp-action="ManagePartners" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

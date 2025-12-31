@@ -1,0 +1,185 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>Making a Difference Together</h1>
+                <p class="lead">Join Give-AID in transforming lives through education, healthcare, and empowerment programs. Every contribution counts!</p>
+                <div class="mt-4">
+                    <a asp-controller="Donation" asp-action="Index" class="btn btn-primary btn-lg me-3">
+                        <i class="bi bi-heart-fill"></i> Donate Now
+                    </a>
+                    <a asp-controller="Home" asp-action="AboutUs" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-info-circle"></i> Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <h3><i class="bi bi-people-fill"></i></h3>
+                    <h3>10,000+</h3>
+                    <p>Lives Impacted</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <h3><i class="bi bi-cash-coin"></i></h3>
+                    <h3>$500K+</h3>
+                    <p>Funds Raised</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <h3><i class="bi bi-briefcase-fill"></i></h3>
+                    <h3>50+</h3>
+                    <p>Active Programs</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stats-card">
+                    <h3><i class="bi bi-award-fill"></i></h3>
+                    <h3>25+</h3>
+                    <p>Partner NGOs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Causes Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title">Our Causes</h2>
+        <div class="row">
+            @if (ViewBag.Causes != null)
+            {
+                @foreach (var cause in ViewBag.Causes)
+                {
+                    <div class="col-md-4 mb-4 animate-on-scroll">
+                        <div class="card h-100">
+                            <img src="@cause.ImageUrl" class="card-img-top" alt="@cause.Title" 
+                                 onerror="this.src='/images/causes/women.jpg'">
+                            <div class="card-body">
+                                <h5 class="card-title">@cause.Title</h5>
+                                <p class="card-text">@cause.Description</p>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span><strong>Raised:</strong> $@cause.RaisedAmount.ToString("N0")</span>
+                                        <span><strong>Goal:</strong> $@cause.TargetAmount.ToString("N0")</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" 
+                                             style="width: @((cause.RaisedAmount / cause.TargetAmount * 100).ToString("F0"))%" 
+                                             aria-valuenow="@cause.RaisedAmount" aria-valuemin="0" aria-valuemax="@cause.TargetAmount">
+                                            @((cause.RaisedAmount / cause.TargetAmount * 100).ToString("F0"))%
+                                        </div>
+                                    </div>
+                                </div>
+                                <a asp-controller="Donation" asp-action="Donate" asp-route-id="@cause.Id" class="btn btn-primary w-100">
+                                    <i class="bi bi-heart-fill"></i> Support This Cause
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="Donation" asp-action="Index" class="btn btn-outline-primary btn-lg">
+                View All Causes <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Programs Section -->
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <h2 class="section-title">Our Programs</h2>
+        <div class="row">
+            @if (ViewBag.Programs != null)
+            {
+                @foreach (var program in ViewBag.Programs)
+                {
+                    <div class="col-md-4 mb-4 animate-on-scroll">
+                        <div class="card h-100">
+                            <img src="@program.ImageUrl" class="card-img-top" alt="@program.Title"
+                                 onerror="this.src='/images/causes/education.jpg'">
+                            <div class="card-body">
+                                <h5 class="card-title">@program.Title</h5>
+                                <p class="card-text">@program.Description</p>
+                                <p class="text-muted">
+                                    <i class="bi bi-calendar"></i> @program.StartDate.ToString("MMM dd, yyyy") - @program.EndDate.ToString("MMM dd, yyyy")
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Partners Section -->
+@if (ViewBag.Partners != null && ViewBag.Partners.Count > 0)
+{
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Our Trusted Partners</h2>
+            <div class="row align-items-center justify-content-center">
+                @foreach (var partner in ViewBag.Partners)
+                {
+                    <div class="col-6 col-md-3 mb-4 text-center">
+                        <img src="@partner.LogoUrl" alt="@partner.Name" class="partner-logo"
+                             onerror="this.src='/images/causes/education.jpg'">
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Make a Difference?</h2>
+        <p class="lead mb-4">Your donation can change lives. Join thousands of supporters who are making the world a better place.</p>
+        <a asp-controller="Donation" asp-action="Index" class="btn btn-light btn-lg">
+            <i class="bi bi-heart-fill"></i> Donate Today
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+}

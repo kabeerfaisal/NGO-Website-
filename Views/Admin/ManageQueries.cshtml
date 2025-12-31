@@ -1,0 +1,64 @@
+@model IEnumerable<GiveAID.Models.ContactQuery>
+
+@{
+    ViewData["Title"] = "Manage Queries";
+}
+
+<div class="container-fluid my-4">
+    <h1><i class="bi bi-envelope"></i> Manage Contact Queries</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                @foreach (var query in Model)
+                {
+                    <div class="card mb-3 @(query.Replied ? "border-success" : "border-warning")">
+                        <div class="card-header @(query.Replied ? "bg-success text-white" : "bg-warning")">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><strong>@query.Name</strong> (@query.Email)</span>
+                                <small>@query.CreatedDate.ToString("MMM dd, yyyy hh:mm tt")</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6>@query.Subject</h6>
+                            <p>@query.Message</p>
+                            
+                            @if (query.Replied)
+                            {
+                                <div class="alert alert-success">
+                                    <strong>Reply:</strong> @query.ReplyMessage
+                                </div>
+                            }
+                            else
+                            {
+                                <form asp-action="ReplyQuery" method="post" class="mt-3">
+                                    <input type="hidden" name="id" value="@query.Id" />
+                                    <div class="mb-3">
+                                        <label class="form-label">Reply:</label>
+                                        <textarea name="replyMessage" class="form-control" rows="3" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="bi bi-send"></i> Send Reply
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-center text-muted">No contact queries yet.</p>
+            }
+        </div>
+    </div>
+</div>

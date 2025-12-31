@@ -1,0 +1,80 @@
+@model GiveAID.Models.ContactQuery
+
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container my-5">
+    <h1 class="section-title">Contact Us</h1>
+    <p class="text-center lead mb-5">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle"></i> @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <form asp-action="Contact" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" required />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" type="email" required />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Subject" class="form-label"></label>
+                            <input asp-for="Subject" class="form-control" required />
+                            <span asp-validation-for="Subject" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label"></label>
+                            <textarea asp-for="Message" class="form-control" rows="5" required></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-4 text-center mb-3">
+                    <i class="bi bi-geo-alt-fill text-primary" style="font-size: 2rem;"></i>
+                    <h5 class="mt-2">Address</h5>
+                    <p>123 Charity Street<br>Karachi, Pakistan</p>
+                </div>
+                <div class="col-md-4 text-center mb-3">
+                    <i class="bi bi-envelope-fill text-primary" style="font-size: 2rem;"></i>
+                    <h5 class="mt-2">Email</h5>
+                    <p>info@giveaid.org<br>support@giveaid.org</p>
+                </div>
+                <div class="col-md-4 text-center mb-3">
+                    <i class="bi bi-phone-fill text-primary" style="font-size: 2rem;"></i>
+                    <h5 class="mt-2">Phone</h5>
+                    <p>+92 234 567 8900<br>+92 234 567 8901</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

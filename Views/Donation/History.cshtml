@@ -1,0 +1,58 @@
+@model IEnumerable<GiveAID.Models.Donation>
+
+@{
+    ViewData["Title"] = "My Donation History";
+}
+
+<div class="container my-5">
+    <h1 class="section-title">My Donation History</h1>
+    
+    @if (Model.Any())
+    {
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Cause</th>
+                                <th>Amount</th>
+                                <th>Transaction ID</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var donation in Model)
+                            {
+                                <tr>
+                                    <td>@donation.DonationDate.ToString("MMM dd, yyyy hh:mm tt")</td>
+                                    <td>@donation.Cause?.Title</td>
+                                    <td><strong>$@donation.Amount.ToString("N2")</strong></td>
+                                    <td><code>@donation.TransactionId</code></td>
+                                    <td>
+                                        <span class="badge bg-success">@donation.Status</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-light">
+                                <td colspan="2"><strong>Total Donated:</strong></td>
+                                <td colspan="3"><strong>$@Model.Sum(d => d.Amount).ToString("N2")</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> You haven't made any donations yet.
+            <br>
+            <a asp-action="Index" class="btn btn-primary mt-3">Make Your First Donation</a>
+        </div>
+    }
+</div>

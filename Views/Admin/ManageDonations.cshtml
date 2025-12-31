@@ -1,0 +1,47 @@
+@model IEnumerable<GiveAID.Models.Donation>
+
+@{
+    ViewData["Title"] = "Manage Donations";
+}
+
+<div class="container-fluid my-4">
+    <h1><i class="bi bi-cash-stack"></i> All Donations</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Donor Email</th>
+                            <th>Cause</th>
+                            <th>Amount</th>
+                            <th>Transaction ID</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var donation in Model)
+                        {
+                            <tr>
+                                <td>@donation.DonationDate.ToString("MMM dd, yyyy hh:mm tt")</td>
+                                <td>@donation.User?.Email</td>
+                                <td>@donation.Cause?.Title</td>
+                                <td><strong>$@donation.Amount.ToString("N2")</strong></td>
+                                <td><code>@donation.TransactionId</code></td>
+                                <td><span class="badge bg-success">@donation.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr>
+                            <td colspan="3"><strong>Total:</strong></td>
+                            <td colspan="3"><strong>$@Model.Sum(d => d.Amount).ToString("N2")</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

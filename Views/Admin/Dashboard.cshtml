@@ -1,0 +1,124 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid my-4">
+    <h1 class="mb-4"><i class="bi bi-speedometer2"></i> Admin Dashboard</h1>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="admin-card">
+                <h6 class="text-uppercase">Total Users</h6>
+                <h4>@ViewBag.TotalUsers</h4>
+                <i class="bi bi-people-fill" style="font-size: 2rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="admin-card success">
+                <h6 class="text-uppercase">Total Donations</h6>
+                <h4>@ViewBag.TotalDonations</h4>
+                <i class="bi bi-cash-stack" style="font-size: 2rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="admin-card info">
+                <h6 class="text-uppercase">Total Amount</h6>
+                <h4>$@ViewBag.TotalAmount.ToString("N0")</h4>
+                <i class="bi bi-currency-dollar" style="font-size: 2rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="admin-card warning">
+                <h6 class="text-uppercase">Active Causes</h6>
+                <h4>@ViewBag.TotalCauses</h4>
+                <i class="bi bi-heart-fill" style="font-size: 2rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-lightning-fill"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <a asp-action="ManageCauses" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-plus-circle"></i> Manage Causes
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a asp-action="ManageNGOs" class="btn btn-outline-success w-100">
+                                <i class="bi bi-building"></i> Manage NGOs
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a asp-action="ManagePartners" class="btn btn-outline-info w-100">
+                                <i class="bi bi-handshake"></i> Manage Partners
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a asp-action="ManageQueries" class="btn btn-outline-warning w-100">
+                                <i class="bi bi-envelope"></i> View Queries
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Donations -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Donations</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentDonations != null && ViewBag.RecentDonations.Count > 0)
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Donor</th>
+                                        <th>Cause</th>
+                                        <th>Amount</th>
+                                        <th>Transaction ID</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var donation in ViewBag.RecentDonations)
+                                    {
+                                        <tr>
+                                            <td>@donation.DonationDate.ToString("MMM dd, yyyy")</td>
+                                            <td>@donation.User?.Email</td>
+                                            <td>@donation.Cause?.Title</td>
+                                            <td><strong>$@donation.Amount.ToString("N2")</strong></td>
+                                            <td><code>@donation.TransactionId</code></td>
+                                            <td><span class="badge bg-success">@donation.Status</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-center mt-3">
+                            <a asp-action="ManageDonations" class="btn btn-primary">View All Donations</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No donations yet.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

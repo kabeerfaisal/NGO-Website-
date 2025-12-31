@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Donation Successful";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h1 class="text-success mb-4">Thank You for Your Generosity!</h1>
+                    <p class="lead">Your donation has been successfully processed.</p>
+
+                    <div class="alert alert-success my-4">
+                        <h4>Donation Details</h4>
+                        <hr>
+                        <p><strong>Transaction ID:</strong> @ViewBag.TransactionId</p>
+                        <p><strong>Amount:</strong> $@ViewBag.Amount</p>
+                        <p><strong>Cause:</strong> @ViewBag.CauseName</p>
+                        <p><strong>Date:</strong> @DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt")</p>
+                    </div>
+
+                    <p class="text-muted mb-4">
+                        Your contribution will make a real difference in the lives of those we serve. 
+                        A confirmation email has been sent to your registered email address.
+                    </p>
+
+                    <div class="d-grid gap-2 d-md-block">
+                        <a asp-action="History" class="btn btn-primary me-md-2">
+                            <i class="bi bi-clock-history"></i> View Donation History
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-primary me-md-2">
+                            <i class="bi bi-heart"></i> Make Another Donation
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-house"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
